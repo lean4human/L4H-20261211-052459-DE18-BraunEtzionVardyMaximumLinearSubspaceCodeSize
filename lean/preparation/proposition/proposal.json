@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime power $q$ and every nonnegative integer $n$, the maximum cardinality of a linear subspace code in $\\mathbb F_q^n$ is $2^n$.",
+      "id": "ambient",
+      "lean_fragment": "∀ (F : Type) (_ : Field F) (_ : Fintype F) (n : ℕ),\n    let W := Submodule F (Fin n → F)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $X,Y\\in\\mathcal P_q(n)$, the subspace distance is\n$$\nd_S(X,Y)=\\dim X+\\dim Y-2\\dim(X\\cap Y).\n$$",
+      "id": "subspace-distance",
+      "lean_fragment": "let dS : W → W → ℤ := fun X Y =>\n      (Module.finrank F X : ℤ) + Module.finrank F Y -\n        2 * Module.finrank F ↥(X ⊓ Y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $\\mathcal U\\subseteq\\mathcal P_q(n)$ is a linear subspace code if it contains the zero subspace $\\{0\\}$ and admits an operation $\\boxplus\\colon\\mathcal U\\times\\mathcal U\\to\\mathcal U$ that makes $\\mathcal U$ an abelian group with identity $\\{0\\}$.",
+      "id": "group-operation",
+      "lean_fragment": "∃ hzero : (⊥ : W) ∈ U, ∃ op : U → U → U,\n        let zero : U := ⟨⊥, hzero⟩\n        (∀ x y z : U, op (op x y) z = op x (op y z)) ∧\n        (∀ x y : U, op x y = op y x) ∧\n        (∀ x : U, op zero x = x ∧ op x zero = x) ∧\n        (∀ x : U, op x x = zero)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It must satisfy $X\\boxplus X=\\{0\\}$ for every $X\\in\\mathcal U$",
+      "id": "self-inverse",
+      "lean_fragment": "(∀ x : U, op x x = zero)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_S(X\\boxplus Y_1,X\\boxplus Y_2)=d_S(Y_1,Y_2)\n$$\nfor every $X,Y_1,Y_2\\in\\mathcal U$.",
+      "id": "translation-isometry",
+      "lean_fragment": "(∀ x y z : U, dS (op x y).val (op x z).val = dS y.val z.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every such code $\\mathcal U$ satisfies $|\\mathcal U|\\le 2^n$",
+      "id": "universal-upper-bound",
+      "lean_fragment": "(∀ U : Set W, IsLinearCode U → Nat.card ↥U ≤ 2 ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and for each $q$ and $n$ there exists such a code with $|\\mathcal U|=2^n$.",
+      "id": "attainment",
+      "lean_fragment": "(∃ U : Set W, IsLinearCode U ∧ Nat.card ↥U = 2 ^ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d6e12ec31384b6487e403b382cabfb9f3753fa44",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asserts both that every admissible code has at most two to the power of the ambient dimension many codewords and that a code of that size exists over each finite field in each dimension. The intersection-closed case covers only a restricted class of codes.",
+      "credit": "Michael Braun, Tuvi Etzion and Alexander Vardy posed the binary question and gave the coordinate construction for that case. Pranab Basu and Navin Kashyap credited them when recording the conjecture over arbitrary finite fields, and proved the bound for codes closed under intersection.",
+      "motivation": "A linear subspace code has subspaces as its codewords and an addition that preserves their distance under translation. The question asks how many codewords such a code can have in a fixed ambient dimension over any finite field.",
+      "statement": "For every prime power $q$ and every nonnegative integer $n$, the maximum cardinality of a linear subspace code in $\\mathbb F_q^n$ is $2^n$. Equivalently, every such code $\\mathcal U$ satisfies $|\\mathcal U|\\le 2^n$, and for each $q$ and $n$ there exists such a code with $|\\mathcal U|=2^n$.",
+      "title": "Basu–Kashyap conjecture on the maximum size of linear subspace codes"
+    },
+    "zh": {
+      "contribution": "形式化命题同时断言两件事。每个符合定义的码至多有二的环境维数次幂个码字，并且每个有限域上的每个环境维数都有码达到这个数。对交封闭的已知情形只覆盖其中一类码。",
+      "credit": "Michael Braun、Tuvi Etzion 和 Alexander Vardy 提出了二元原问，并给出了二元情形的坐标构造。Pranab Basu 和 Navin Kashyap 在陈述任意有限域上的猜想时保留了这项归功，并证明了对交封闭的码满足该上界。",
+      "motivation": "线性子空间码以线性子空间为码字，并要求按码加法平移时保持子空间距离。给定任意有限域和环境维数，问题是这样的码至多能有多少个码字。",
+      "statement": "对每个素数幂 $q$ 和每个非负整数 $n$，$\\mathbb F_q^n$ 中线性子空间码的最大基数是 $2^n$。等价地，每个这样的码 $\\mathcal U$ 都满足 $|\\mathcal U|\\le 2^n$，且对每组 $q$ 和 $n$ 都存在满足 $|\\mathcal U|=2^n$ 的这样的码。",
+      "title": "Basu–Kashyap 线性子空间码最大基数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052459-DE18-BraunEtzionVardyMaximumLinearSubspaceCodeSize",
+  "review_scope": {
+    "boundary_cases": "Dimension zero is allowed and gives one qualifying code, containing the zero subspace alone. Zero membership rules out an empty code in every dimension.",
+    "correspondence": {
+      "conclusion": "For every ambient choice, all qualifying codes satisfy the bound by two to the power of the dimension, and at least one qualifying code attains it.",
+      "correspondence": "The Lean definition uses finite-coordinate submodules, integer finrank distance, a witness to zero membership and one operation, and two cardinality conjuncts for upper bound and attainment.",
+      "definitions": "The first two pages specify the finite-field vector space, its subspaces, and the distance. Definition One on pages four and five specifies a single internal abelian group law with zero identity, self-inversion and translation invariance.",
+      "hypotheses": "Choose any finite field and any nonnegative ambient dimension. A candidate code need only satisfy Definition One. Neither intersection closure nor containing the full space is imposed.",
+      "reviewer": "site-review-NtHOxXr2cmrIomldWS_VDVgbmQY4jKQ_sdNHhFKBzoY",
+      "scope": "The statement quantifies all finite fields as in the fixed Basu and Kashyap formulation. The binary question of Braun, Etzion and Vardy is an antecedent and a special case. The unique basis conjecture is a separate problem.",
+      "source_statement": "Basu and Kashyap, first arXiv version, page three, first conjecture, assert the exact maximum. The opening of Section Six on page twenty-two asks for the same bound on all linear codes."
+    },
+    "dependencies": "Only Mathlib definitions appear in the target. The paper correspondence uses finite field classification, finite dimensional subspace dimensions, and the coordinate-span construction. The restricted bound and the unrelated unique-basis refutation are not premises.",
+    "domains": "The field is finite and the ambient dimension is a natural number. Codewords are the subspaces themselves. The subtype of codewords is finite because the ambient space is finite.",
+    "nonvacuity": "Coordinate spans indexed by subsets of a coordinate basis give a qualifying code over any finite field. Taking symmetric differences gives the code addition, and its translations preserve the subspace distance.",
+    "preparer": "site-publication-d6e12ec31384b6487e403b382cabfb9f3753fa44",
+    "reviewer": "site-review-NtHOxXr2cmrIomldWS_VDVgbmQY4jKQ_sdNHhFKBzoY",
+    "source_sha256": "6511dde3b4b7177b9d754d6b521f346622fb4ba3076f269a4fadd778eaed2e7f",
+    "target_digest": "d781b5b6c21b9ad114e6fc89016f196f4b49f0073ebfc292df3613a2e440988c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pranab Basu",
+      "Navin Kashyap"
+    ],
+    "locator": "First arXiv version of The Lattice Structure of Linear Subspace Codes, first conjecture of Section One on page three and the opening paragraph of Section Six on page twenty-two.",
+    "path": "README.md",
+    "prior_credit": "Michael Braun, Tuvi Etzion and Alexander Vardy posed the binary question and gave a coordinate construction attaining the proposed size. Pranab Basu and Navin Kashyap recorded the formulation over all finite fields as their first conjecture, credited Braun, Etzion and Vardy, and proved the bound for codes closed under intersection.",
+    "revision": "d6e12ec31384b6487e403b382cabfb9f3753fa44",
+    "sha256": "6511dde3b4b7177b9d754d6b521f346622fb4ba3076f269a4fadd778eaed2e7f"
+  },
+  "source_digest": "6511dde3b4b7177b9d754d6b521f346622fb4ba3076f269a4fadd778eaed2e7f",
+  "sources": {
+    "README.md": {
+      "sha256": "6511dde3b4b7177b9d754d6b521f346622fb4ba3076f269a4fadd778eaed2e7f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) (_ : Field F) (_ : Fintype F) (n : ℕ),\n    let W := Submodule F (Fin n → F)\n    let dS : W → W → ℤ := fun X Y =>\n      (Module.finrank F X : ℤ) + Module.finrank F Y -\n        2 * Module.finrank F ↥(X ⊓ Y)\n    let IsLinearCode : Set W → Prop := fun U =>\n      ∃ hzero : (⊥ : W) ∈ U, ∃ op : U → U → U,\n        let zero : U := ⟨⊥, hzero⟩\n        (∀ x y z : U, op (op x y) z = op x (op y z)) ∧\n        (∀ x y : U, op x y = op y x) ∧\n        (∀ x : U, op zero x = x ∧ op x zero = x) ∧\n        (∀ x : U, op x x = zero) ∧\n        (∀ x y z : U, dS (op x y).val (op x z).val = dS y.val z.val)\n    (∀ U : Set W, IsLinearCode U → Nat.card ↥U ≤ 2 ^ n) ∧\n    (∃ U : Set W, IsLinearCode U ∧ Nat.card ↥U = 2 ^ n)\n",
+    "state": "preparing",
+    "target_digest": "d781b5b6c21b9ad114e6fc89016f196f4b49f0073ebfc292df3613a2e440988c"
+  },
+  "target_id": "proposition"
+}

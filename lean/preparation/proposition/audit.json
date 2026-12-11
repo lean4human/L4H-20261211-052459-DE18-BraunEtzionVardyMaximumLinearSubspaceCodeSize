@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural number binder allows dimension zero, in which the coordinate vector space has only its zero subspace.",
+      "clause": "ambient",
+      "conclusion": "The proposition compares code sizes separately in each ambient space, so all dimensions and cardinalities in the maximum assertion belong to that choice.",
+      "definitions": "Functions from the finite index type into the field are the coordinate vector space. Its submodules are its linear subspaces.",
+      "dependencies": "Classification of finite fields identifies the abstract choice with the field of its order. Transport along an isomorphism preserves dimensions, intersections, and the size of a code.",
+      "hypotheses": "The field and finite enumeration instances impose exactly finiteness and the field axioms. In particular no restriction to characteristic two is imposed.",
+      "nonvacuity": "Every prime power is realized by a finite field, and the singleton zero code is available in each ambient space.",
+      "quantifiers": "First quantify the finite field and the nonnegative dimension. All subsequent code binders lie inside both choices.",
+      "scope_and_credit": "Basu and Kashyap define this ambient space on page one and state the general conjecture on page three. Braun, Etzion and Vardy posed the binary case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal subspaces give distance zero. Distance from the zero subspace gives the dimension of the other subspace, including when it is also zero.",
+      "clause": "subspace-distance",
+      "conclusion": "The integer expression agrees with the nonnegative subspace distance. Integer subtraction preserves the displayed arithmetic without truncation.",
+      "definitions": "The submodule infimum is intersection. The two subspace dimensions are added, and twice the dimension of the intersection is subtracted.",
+      "dependencies": "The finite dimensional dimension formula identifies the expression with the dimension of the sum minus that of the intersection, the equivalent first expression on page two.",
+      "hypotheses": "All three dimensions are taken over the ambient finite field. The ambient space has finite dimension, as do its subspaces.",
+      "nonvacuity": "The distance formula applies in every ambient space and distinguishes the zero subspace from any positive dimensional subspace.",
+      "quantifiers": "The distance is a function of two arbitrary ambient subspaces, and only its application to codewords is restricted later.",
+      "scope_and_credit": "The metric appears on page two of Basu and Kashyap and in the introduction of the Braun, Etzion and Vardy preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty code is excluded by zero membership. For the singleton zero code, the group equations hold for its unique internal operation.",
+      "clause": "group-operation",
+      "conclusion": "The chosen internal operation makes the given set an abelian group with the zero subspace as its identity.",
+      "definitions": "The operation takes and returns elements of the subtype of codewords. The bottom submodule is the zero codeword and has an explicit membership witness.",
+      "dependencies": "The inverse is derived from the self-inverse equation using the same element as a witness on both sides. No second addition operation is used.",
+      "hypotheses": "The witnesses must satisfy associativity, commutativity, and both identity equations. The self-inverse equation supplies the inverse for every codeword.",
+      "nonvacuity": "The family of spans of subsets of a coordinate basis admits the symmetric difference operation and supplies a group witness.",
+      "quantifiers": "For a proposed subset there must exist evidence of zero membership and one operation. The group identities are quantified over codewords for that operation.",
+      "scope_and_credit": "Definition One on pages four and five of Basu and Kashyap extends the group-based binary definition from Braun, Etzion and Vardy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero codeword satisfies the equation by the identity laws, including when it is the only codeword.",
+      "clause": "self-inverse",
+      "conclusion": "Each codeword is its own inverse. Thus every nonidentity element has order two, as required by the definition.",
+      "definitions": "Doubling a codeword means applying the internal code operation to it twice as inputs, with the zero subspace as the required result.",
+      "dependencies": "The identity is the same bottom codeword constructed from the membership witness. The code addition can even be used over an odd-order ambient field.",
+      "hypotheses": "Self-inversion is required in addition to the other group axioms and applies independently of the characteristic of the ambient field.",
+      "nonvacuity": "For a nonzero coordinate span its indexing subset has empty symmetric difference with itself, so the equation also holds for nonzero codewords.",
+      "quantifiers": "Every codeword, including the zero codeword, is tested with the same operation chosen for the whole set.",
+      "scope_and_credit": "This is condition three of Definition One in Basu and Kashyap and the inverse clause of the binary Definition Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical arguments give zero distance on both sides. Translation by the zero codeword gives the original distance by identity.",
+      "clause": "translation-isometry",
+      "conclusion": "Simultaneous translation by any codeword preserves distance between any pair of codewords, with exactly the equality in the source.",
+      "definitions": "Both translated codewords use the selected internal operation, and their underlying subspaces are compared by the ambient subspace distance.",
+      "dependencies": "The integer distance is the finrank expression in the preceding clause. Self-inversion and associativity also ensure each left translation is a bijection.",
+      "hypotheses": "The isometry condition is in the same conjunction as the axioms of the chosen group law, and no separate operation or ambient translation is assumed.",
+      "nonvacuity": "In the coordinate code the distance is the size of the symmetric difference. Taking symmetric difference with a common set preserves that size.",
+      "quantifiers": "For every three codewords the first one translates both the second and third. No codeword may be omitted as a translation parameter.",
+      "scope_and_credit": "This is condition four of Definition One on page five and agrees with Definition Three in the binary source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the only possible qualifying code has one codeword, exactly the upper bound for that dimension.",
+      "clause": "universal-upper-bound",
+      "conclusion": "Every qualifying code has at most the stated number of codewords. The inequality is non-strict in the upper-bound direction.",
+      "definitions": "The cardinality is the number of codewords, represented by the subtype of members of the subset. The right hand side is two to the ambient dimension.",
+      "dependencies": "A finite field and finite coordinate set give a finite vector space. Its subspaces and their subsets are finite, so natural cardinality counts actual elements.",
+      "hypotheses": "Only Definition One is assumed. In particular the quantifier includes codes that fail to be closed under intersection and codes that omit the whole ambient space.",
+      "nonvacuity": "The antecedent is satisfied by the coordinate codes for every field and dimension. It is therefore not an implication with universally false antecedent.",
+      "quantifiers": "For every finite ambient field and dimension the first conjunct ranges over all subsets with a witnessing linear code operation.",
+      "scope_and_credit": "Conjecture One point One and the opening of Section Six give this unrestricted bound. Theorem Thirteen assumes intersection closure and covers only that class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the empty coordinate subset yields the zero subspace, giving the required one-codeword witness.",
+      "clause": "attainment",
+      "conclusion": "Equality is realized in each ambient space. Together with the first conjunct, this gives an actual maximum of the asserted value.",
+      "definitions": "The witness is a subset of the same ambient subspaces, satisfies the same linear code predicate, and has exactly the stated cardinality.",
+      "dependencies": "The coordinate spans intersect on the common coordinates, so distance counts the symmetric difference and the internal symmetric difference operation is isometric.",
+      "hypotheses": "The witness must come with an admissible operation. It need not be unique, and no intersection or full-space requirement enters the target.",
+      "nonvacuity": "Distinct coordinate subsets have distinct spans. The spans of all coordinate subsets give exactly two to the ambient dimension many codewords.",
+      "quantifiers": "For each field and dimension one may choose a code depending on that pair. It is an existence assertion inside the ambient quantifiers.",
+      "scope_and_credit": "The maximum wording on page three requires attainment. Braun, Etzion and Vardy give the binary coordinate construction in Theorem Six, and the coordinate argument works over every finite field.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad5a48726276943ee9d86c784079260a62ccae3c659006a00d6d456fa1fa9b2d",
+  "repository": "lean4human/L4H-20261211-052459-DE18-BraunEtzionVardyMaximumLinearSubspaceCodeSize",
+  "reviewer_operation": "site-review-NtHOxXr2cmrIomldWS_VDVgbmQY4jKQ_sdNHhFKBzoY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The conjecture on page three and the unrestricted bound restated on page twenty-two are read together. The environment and metric come from pages one and two, and every requirement of Definition One is matched to the same internal operation. The target preserves both halves of the maximum claim in every ambient space: a universal upper bound and an exact witness. The binary antecedent and the separate unique-basis conjecture have their own scopes. No conditional bound is substituted for the full statement.",
+  "source_digest": "6511dde3b4b7177b9d754d6b521f346622fb4ba3076f269a4fadd778eaed2e7f",
+  "target_id": "proposition"
+}
