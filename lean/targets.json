@@ -24,6 +24,30 @@
           "value": "这条猜想要求确定带有保距线性加法的子空间码，在给定有限域和环境维数时的精确最大基数。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero is allowed and gives one qualifying code, containing the zero subspace alone. Zero membership rules out an empty code in every dimension.",
+        "correspondence": {
+          "conclusion": "For every ambient choice, all qualifying codes satisfy the bound by two to the power of the dimension, and at least one qualifying code attains it.",
+          "correspondence": "The Lean definition uses finite-coordinate submodules, integer finrank distance, a witness to zero membership and one operation, and two cardinality conjuncts for upper bound and attainment.",
+          "definitions": "The first two pages specify the finite-field vector space, its subspaces, and the distance. Definition One on pages four and five specifies a single internal abelian group law with zero identity, self-inversion and translation invariance.",
+          "hypotheses": "Choose any finite field and any nonnegative ambient dimension. A candidate code need only satisfy Definition One. Neither intersection closure nor containing the full space is imposed.",
+          "reviewer": "site-review-NtHOxXr2cmrIomldWS_VDVgbmQY4jKQ_sdNHhFKBzoY",
+          "scope": "The statement quantifies all finite fields as in the fixed Basu and Kashyap formulation. The binary question of Braun, Etzion and Vardy is an antecedent and a special case. The unique basis conjecture is a separate problem.",
+          "source_statement": "Basu and Kashyap, first arXiv version, page three, first conjecture, assert the exact maximum. The opening of Section Six on page twenty-two asks for the same bound on all linear codes."
+        },
+        "dependencies": "Only Mathlib definitions appear in the target. The paper correspondence uses finite field classification, finite dimensional subspace dimensions, and the coordinate-span construction. The restricted bound and the unrelated unique-basis refutation are not premises.",
+        "domains": "The field is finite and the ambient dimension is a natural number. Codewords are the subspaces themselves. The subtype of codewords is finite because the ambient space is finite.",
+        "evidence": {
+          "audit_sha256": "24e6e782a8e76aa58b8a5106fa5751108f7e850f43d2e97ff007aa730b95cac3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad5a48726276943ee9d86c784079260a62ccae3c659006a00d6d456fa1fa9b2d"
+        },
+        "nonvacuity": "Coordinate spans indexed by subsets of a coordinate basis give a qualifying code over any finite field. Taking symmetric differences gives the code addition, and its translations preserve the subspace distance.",
+        "preparer": "site-publication-d6e12ec31384b6487e403b382cabfb9f3753fa44",
+        "reviewer": "site-review-NtHOxXr2cmrIomldWS_VDVgbmQY4jKQ_sdNHhFKBzoY",
+        "source_sha256": "6511dde3b4b7177b9d754d6b521f346622fb4ba3076f269a4fadd778eaed2e7f",
+        "target_digest": "d781b5b6c21b9ad114e6fc89016f196f4b49f0073ebfc292df3613a2e440988c"
+      },
       "source": {
         "authors": [
           "Pranab Basu",
@@ -35,7 +59,7 @@
         "revision": "d6e12ec31384b6487e403b382cabfb9f3753fa44",
         "sha256": "6511dde3b4b7177b9d754d6b521f346622fb4ba3076f269a4fadd778eaed2e7f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d781b5b6c21b9ad114e6fc89016f196f4b49f0073ebfc292df3613a2e440988c"
     }
   }
