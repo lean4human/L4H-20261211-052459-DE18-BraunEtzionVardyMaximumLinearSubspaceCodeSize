@@ -26,15 +26,14 @@
       },
       "source": {
         "authors": [
-          "M. Braun",
-          "T. Etzion",
-          "A. Vardy"
+          "Pranab Basu",
+          "Navin Kashyap"
         ],
-        "locator": "The first conjecture in Section One on page three of Basu and Kashyap, and the first paragraph of Section Six on page twenty-two. Reference Seven on page twenty-three credits Braun, Etzion and Vardy.",
+        "locator": "First arXiv version of The Lattice Structure of Linear Subspace Codes, first conjecture of Section One on page three and the opening paragraph of Section Six on page twenty-two.",
         "path": "README.md",
-        "prior_credit": "Braun, Etzion and Vardy proposed the maximum size conjecture. Basu and Kashyap restated it, proved the bound for codes closed under intersection, and recorded the general bound as open in their conclusion.",
-        "revision": "0034dd8aeb5ba8fd5a7794d0f176be28a4beb061",
-        "sha256": "cc8638e56190440b23c08c4aa3b96b390c1e9f663ca8bcef769a9529fd08ed6e"
+        "prior_credit": "Michael Braun, Tuvi Etzion and Alexander Vardy posed the binary question and gave a coordinate construction attaining the proposed size. Pranab Basu and Navin Kashyap recorded the formulation over all finite fields as their first conjecture, credited Braun, Etzion and Vardy, and proved the bound for codes closed under intersection.",
+        "revision": "35e2cf0ee0cc4003ac7b0276384cfb90f4fe551d",
+        "sha256": "0be98f5b6514d3d879dd6bde59bd37a77f3379ace137bd3f50a68103b87b00dc"
       },
       "state": "preparing",
       "target_digest": "d781b5b6c21b9ad114e6fc89016f196f4b49f0073ebfc292df3613a2e440988c"
