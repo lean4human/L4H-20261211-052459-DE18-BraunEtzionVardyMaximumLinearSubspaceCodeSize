@@ -1,4 +1,4 @@
-# Braun–Etzion–Vardy conjecture on the maximum size of linear subspace codes
+# Basu–Kashyap conjecture on the maximum size of linear subspace codes
 
 ## Original statement
 
@@ -28,7 +28,11 @@ Location: First arXiv version of The Lattice Structure of Linear Subspace Codes,
 
 Michael Braun, Tuvi Etzion and Alexander Vardy posed the binary question and gave a coordinate construction attaining the proposed size. Pranab Basu and Navin Kashyap recorded the formulation over all finite fields as their first conjecture, credited Braun, Etzion and Vardy, and proved the bound for codes closed under intersection.
 
-Previous manuscript commit: `0034dd8aeb5ba8fd5a7794d0f176be28a4beb061`
+Previous manuscript commit: `35e2cf0ee0cc4003ac7b0276384cfb90f4fe551d`
+
+## 中文题名
+
+Basu–Kashyap 线性子空间码最大基数猜想
 
 ## 中文题面
 
