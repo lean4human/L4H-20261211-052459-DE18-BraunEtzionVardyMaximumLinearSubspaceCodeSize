@@ -6,7 +6,7 @@ For every prime power $q$ and every nonnegative integer $n$, the maximum cardina
 
 ## Source or original work
 
-M. Braun, T. Etzion and A. Vardy, Linearity and complements in projective space, Linear Algebra and its Applications, volume 438, issue 1, 2013, pages 57 to 70. Basu and Kashyap restate the conjecture in their first conjecture on page three and record it as open in the first paragraph of their conclusion on page twenty-two.
+Pranab Basu and Navin Kashyap, The Lattice Structure of Linear Subspace Codes, first arXiv version, 2019. The first conjecture on page three gives the maximum-size formulation over all finite fields. The opening of Section Six on page twenty-two records the general bound as open. Michael Braun, Tuvi Etzion and Alexander Vardy posed the binary version in the first open problem of Section Five on page fifteen of their 2011 preprint, Linearity and Complements in Projective Space.
 
 ## Definitions and assumptions
 
@@ -19,6 +19,24 @@ $$
 d_S(X\boxplus Y_1,X\boxplus Y_2)=d_S(Y_1,Y_2)
 $$
 for every $X,Y_1,Y_2\in\mathcal U$. The upper bound ranges over all codes satisfying these conditions.
+
+## Source attribution
+
+Authors: Pranab Basu, Navin Kashyap
+
+Location: First arXiv version of The Lattice Structure of Linear Subspace Codes, first conjecture of Section One on page three and the opening paragraph of Section Six on page twenty-two.
+
+Michael Braun, Tuvi Etzion and Alexander Vardy posed the binary question and gave a coordinate construction attaining the proposed size. Pranab Basu and Navin Kashyap recorded the formulation over all finite fields as their first conjecture, credited Braun, Etzion and Vardy, and proved the bound for codes closed under intersection.
+
+Previous manuscript commit: `0034dd8aeb5ba8fd5a7794d0f176be28a4beb061`
+
+## 中文题面
+
+对每个素数幂 $q$ 和每个非负整数 $n$，$\mathbb F_q^n$ 中线性子空间码的最大基数是 $2^n$。等价地，每个这样的码 $\mathcal U$ 都满足 $|\mathcal U|\le 2^n$，且对每组 $q$ 和 $n$ 都存在满足 $|\mathcal U|=2^n$ 的这样的码。
+
+## 中文来源说明
+
+Pranab Basu 和 Navin Kashyap，《线性子空间码的格结构》，二〇一九年预印本第一版。第三页第一条猜想给出任意有限域上的最大基数命题，第二十二页第六节开头将普遍上界列为开放问题。Michael Braun、Tuvi Etzion 和 Alexander Vardy 在二〇一一年预印本《射影空间中的线性与补》第一版第十五页第五节开放问题一提出二元原问。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
